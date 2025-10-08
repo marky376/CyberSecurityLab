@@ -1,0 +1,96 @@
+﻿QUICK COMMAND REFERENCE
+=======================
+
+KALI LINUX COMMANDS
+-------------------
+
+Network Configuration:
+sudo ip addr add 192.168.100.10/24 dev eth0
+sudo ip link set eth0 up
+ip addr show
+
+Install Tools:
+sudo apt update
+sudo apt install dnsmasq mitmproxy wireshark arpspoof
+
+DNS Server (dnsmasq):
+sudo systemctl start dnsmasq
+sudo systemctl status dnsmasq
+sudo tail -f /var/log/dnsmasq.log
+
+HTTP Injection (mitmproxy):
+mitmdump -s inject.py --mode transparent --listen-port 8080
+
+ARP Spoofing:
+sudo arpspoof -i eth0 -t 192.168.100.20 192.168.100.1
+
+IP Forwarding:
+sudo sysctl -w net.ipv4.ip_forward=1
+
+Packet Capture:
+sudo tcpdump -i eth0 -w capture.pcap
+sudo wireshark
+
+
+WINDOWS COMMANDS
+----------------
+
+Network Info:
+ipconfig /all
+ipconfig /flushdns
+
+Test DNS:
+nslookup google.com
+nslookup google.com 8.8.8.8
+nslookup google.com 192.168.100.10
+
+ARP Table:
+arp -a
+arp -d
+
+Network Connectivity:
+ping 192.168.100.10
+tracert 192.168.100.10
+
+Active Connections:
+netstat -an
+
+
+WIRESHARK DISPLAY FILTERS
+--------------------------
+http                           # All HTTP traffic
+dns                            # All DNS queries
+ip.src == 192.168.100.20       # From Windows VM
+ip.dst == 192.168.100.20       # To Windows VM
+http.request.method == "POST"  # HTTP form submissions
+tcp.port == 80                 # HTTP traffic
+udp.port == 53                 # DNS traffic
+
+
+VIRTUALBOX COMMANDS (HOST)
+--------------------------
+List VMs:
+VBoxManage list vms
+
+Start VM:
+VBoxManage startvm "Kali" --type headless
+
+Stop VM:
+VBoxManage controlvm "Kali" poweroff
+
+Take Snapshot:
+VBoxManage snapshot "Kali" take "snapshot_name"
+
+Restore Snapshot:
+VBoxManage snapshot "Kali" restore "snapshot_name"
+
+Export VM:
+VBoxManage export "Kali" -o kali_backup.ova
+
+
+USEFUL SHORTCUTS
+----------------
+Kali Terminal: Ctrl+Alt+T
+Windows CMD: Win+R -> cmd
+Task Manager: Ctrl+Shift+Esc
+Screenshot: Windows+Shift+S

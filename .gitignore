@@ -1,0 +1,37 @@
+# Ignore Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Visual Studio / VS Code
+.vscode/
+*.code-workspace
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Sensitive files (don't commit credentials)
+*.pem
+*.key
+*.crt
+
+# Machine image and VM files
+*.vmdk
+*.vdi
+*.box
+*.iso
+
+# Other
+node_modules/
+dist/
+build/

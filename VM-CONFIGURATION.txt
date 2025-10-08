@@ -1,0 +1,144 @@
+﻿VIRTUAL MACHINE CONFIGURATION
+==============================
+
+Kali Linux (Attacker VM)
+------------------------
+Recommended Settings:
+- RAM: 4096 MB (4 GB)
+- CPUs: 2 cores
+- Disk: 80 GB (dynamic)
+- Network: Internal Network -> "LabNetwork"
+
+Static IP Configuration:
+- IP Address: 192.168.100.10
+- Subnet Mask: 255.255.255.0
+- Gateway: 192.168.100.1 (simulated)
+
+Commands to Configure:
+sudo ip addr add 192.168.100.10/24 dev eth0
+sudo ip link set eth0 up
+
+
+Windows 10 (Victim VM)
+----------------------
+Recommended Settings:
+- RAM: 4096 MB (4 GB)
+- CPUs: 2 cores
+- Disk: 50 GB (dynamic)
+- Network: Internal Network -> "LabNetwork"
+
+Static IP Configuration:
+1. Settings -> Network & Internet
+2. Change adapter options
+3. Ethernet -> Properties
+4. IPv4 -> Use this IP:
+   - IP: 192.168.100.20
+   - Subnet: 255.255.255.0
+   - Gateway: 192.168.100.1
+   - DNS: 192.168.100.10 (Kali's IP!)
+
+
+Network Topology:
+-----------------
+Kali (192.168.100.10) <-> Windows (192.168.100.20)
+         |                        |
+    Attacker                  Victim
+    
+Both on "Internal Network" called "LabNetwork"
+ISOLATED from host and internet
+
+
+VirtualBox Network Settings:
+----------------------------
+For BOTH VMs:
+1. Settings -> Network
+2. Adapter 1:
+   - Attached to: Internal Network
+   - Name: LabNetwork
+   - Promiscuous Mode: Allow All (for packet capture)
+
+DO NOT use:
+- NAT (connects to internet)
+- Bridged (connects to real network)
+- Host-only (visible to host)
+
+Use ONLY Internal Network for isolation!
+
+
+Testing Connectivity:
+---------------------
+From Windows CMD:
+ping 192.168.100.10
+Should reply from Kali
+
+From Kali terminal:
+ping 192.168.100.20
+Should reply from Windows
+
+If no replies, check:
+- Both VMs on same Internal Network name
+- Firewalls disabled in VMs
+- IP addresses configured correctly
+
+
+Snapshot Strategy:
+------------------
+Create snapshots at these points:
+1. "Clean Install" - right after VM import
+2. "Network Configured" - after IP setup
+3. "Tools Installed" - after installing attack tools
+4. "Before Exercise X" - before each lab exercise
+
+To create snapshot:
+- Machine -> Take Snapshot
+- Name it descriptively
+- Add notes about state
+
+To restore snapshot:
+- Machine -> Restore Snapshot
+- Choose snapshot
+- Confirm
+
+This lets you reset to known-good state if something breaks!
+
+
+Performance Tips:
+-----------------
+If VMs are slow:
+- Give more RAM (8GB total if you have 16GB)
+- Give more CPU cores (4 if you have 8)
+- Use SSD for VM storage
+- Close other programs
+- Enable VT-x/AMD-V in BIOS
+- Disable 3D acceleration
+- Lower VM screen resolution
+
+
+Troubleshooting:
+----------------
+Issue: VMs can't communicate
+Fix: Check both on same Internal Network name
+
+Issue: No internet in VMs
+Fix: Good! That's intended for isolation
+
+Issue: Kali keyboard layout wrong
+Fix: Settings -> Keyboard -> Layout
+
+Issue: Windows expires/needs activation
+Fix: Download fresh VM from Microsoft (90 day trial)
+
+Issue: VM very slow
+Fix: Check CPU/RAM allocation, enable VT-x
+
+
+Security Reminders:
+-------------------
+* Never connect lab to real network
+* Never test on production systems
+* Keep VMs isolated (Internal Network only)
+* Don't save personal data in VMs
+* Document everything you test
+* Understand BEFORE running commands
+
+Happy (safe) hacking!

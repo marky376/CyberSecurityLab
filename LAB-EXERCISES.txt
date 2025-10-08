@@ -1,0 +1,157 @@
+﻿LAB EXERCISES - QUICK REFERENCE
+================================
+
+EXERCISE 1: DNS Hijacking Detection
+------------------------------------
+Objective: Learn how DNS hijacking works
+Time: 30 minutes | Difficulty: Easy
+
+Steps:
+1. Configure Kali as DNS server (dnsmasq)
+2. Set Windows to use Kali DNS
+3. Test DNS queries
+4. Compare with legitimate DNS (8.8.8.8)
+5. Detect the hijacking
+
+Commands:
+# On Kali
+sudo apt install dnsmasq
+sudo systemctl start dnsmasq
+
+# On Windows  
+nslookup google.com 192.168.100.10
+nslookup google.com 8.8.8.8
+
+Skills Learned: DNS server configuration, DNS query analysis, 
+Hijacking detection, DNS security
+
+
+EXERCISE 2: HTTP Traffic Injection
+-----------------------------------
+Objective: Inject content into HTTP traffic
+Time: 45 minutes | Difficulty: Medium
+
+Steps:
+1. Install mitmproxy on Kali
+2. Create injection script
+3. Configure iptables redirect
+4. Browse HTTP sites from Windows
+5. Observe injected content
+
+Commands:
+# On Kali
+sudo apt install mitmproxy
+mitmdump -s inject.py --mode transparent --listen-port 8080
+
+Skills Learned: Proxy configuration, Traffic interception, 
+Content injection, Why HTTPS matters
+
+
+EXERCISE 3: ARP Spoofing Attack
+--------------------------------
+Objective: Perform Man-in-the-Middle
+Time: 45 minutes | Difficulty: Medium
+
+Steps:
+1. Enable IP forwarding on Kali
+2. Run arpspoof tool
+3. Monitor ARP table on Windows
+4. Detect duplicate MAC addresses
+5. Test countermeasures
+
+Commands:
+# On Kali
+sudo arpspoof -i eth0 -t 192.168.100.20 192.168.100.1
+
+# On Windows
+arp -a
+
+Skills Learned: ARP protocol, MitM attacks, Network monitoring, 
+Attack detection
+
+
+EXERCISE 4: Packet Analysis
+----------------------------
+Objective: Capture and analyze traffic
+Time: 30 minutes | Difficulty: Easy
+
+Steps:
+1. Install Wireshark on Kali
+2. Start packet capture
+3. Generate traffic from Windows
+4. Filter interesting packets
+5. Analyze captured data
+
+Wireshark Filters:
+http
+dns
+ip.src == 192.168.100.20
+http.request.method == "POST"
+
+Skills Learned: Packet capture, Protocol analysis, Data forensics, 
+Privacy implications
+
+
+EXERCISE 5: Financial Impact Analysis
+--------------------------------------
+Objective: Calculate attacker earnings
+Time: 20 minutes | Difficulty: Easy
+
+Steps:
+1. Count HTTP page loads in 1 hour
+2. Calculate ad impressions possible
+3. Apply revenue rates
+4. Extrapolate to month/year
+5. Multiply by household count
+
+Formula:
+Daily Ads = Pages x 2 ads per page
+Daily Revenue = Ads x .003
+Monthly = Daily x 30
+Neighborhood = Monthly x 30 households
+
+Skills Learned: Financial analysis, Risk assessment, Business impact, 
+Attack motivation
+
+
+EXERCISE 6: Defense Testing
+----------------------------
+Objective: Test security countermeasures
+Time: 45 minutes | Difficulty: Medium
+
+Countermeasures to Test:
+1. HTTPS Everywhere extension
+2. VPN connection
+3. DNS over HTTPS
+4. Ad blocker (uBlock Origin)
+5. ARP monitoring tools
+
+Test Each:
+- Does it prevent DNS hijacking?
+- Does it stop HTTP injection?
+- Does it detect ARP spoofing?
+- What are limitations?
+
+Skills Learned: Security tools, Defense strategies, Limitations awareness, 
+Layered security
+
+
+COMPLETION CHECKLIST:
+---------------------
+[ ] Exercise 1: DNS Hijacking
+[ ] Exercise 2: HTTP Injection
+[ ] Exercise 3: ARP Spoofing
+[ ] Exercise 4: Packet Analysis
+[ ] Exercise 5: Financial Analysis
+[ ] Exercise 6: Defense Testing
+
+After All Exercises:
+[ ] Write lab report
+[ ] Create presentation
+[ ] Take screenshots
+[ ] Document lessons learned
+[ ] Add to portfolio
+
+ESTIMATED TOTAL TIME: 4-6 hours
+
+Good luck!
